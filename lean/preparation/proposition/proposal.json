@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p,q$ be nonzero integers with $\\gcd(p,q)=1$. Let $m\\ge 1$ be an integer, with $p$ and $m$ both even, and assume $\\gcd(q,m)=1$.",
+      "id": "parameters",
+      "lean_fragment": "∀ (p q : ℤ) (m : ℕ), 0 < m → Even p → Even m →\n    ∀ hqm : Int.gcd q (m : ℤ) = 1,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For these parameters the degenerate pairs are $(p,q)=(2,1),(-2,1)$.",
+      "id": "nondegeneracy",
+      "lean_fragment": "p ≠ 0 → q ≠ 0 → Int.gcd p q = 1 → ¬ (q = 1 ∧ (p = 2 ∨ p = -2)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Modulo $m$, negative powers use the inverse of $q$, and $U_{-r}\\equiv -U_rq^{-r}\\pmod m$ for $r>0$.",
+      "id": "recurrence",
+      "lean_fragment": "(↑(lucasDescentCompanion p q ^ n) : Matrix (Fin 2) (Fin 2) (ZMod m)) 1 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "U_{2n}\\equiv 0\\pmod m,\\qquad U_{2n+1}\\equiv q^n\\pmod m.",
+      "id": "doubling",
+      "lean_fragment": "U (2 * n) = 0 → U (2 * n + 1) = (↑(Q ^ n) : ZMod m) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The entry point $e_U(m)$ is the least positive integer $r$ with $U_r\\equiv 0\\pmod m$.",
+      "id": "entry-point",
+      "lean_fragment": "∃ e : ℕ, IsLeast {r : ℕ | 0 < r ∧ U r = 0} e",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must exactly one of the following hold?\n\n1. $U_n\\equiv 0\\pmod m$.",
+      "id": "exclusive-zero",
+      "lean_fragment": "Xor (U n = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. $U_n\\equiv m/2\\pmod m$ and $n=c\\,e_U(m)/2$ for some odd integer $c$. In this branch $e_U(m)$ is even.",
+      "id": "half-modulus",
+      "lean_fragment": "U n = ((m / 2 : ℕ) : ZMod m) ∧ Even e ∧\n            ∃ c : ℤ, Odd c ∧ n = c * ((e : ℤ) / 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-505b5c2abdf360165b0e047648d99b26db74b2ed",
+  "reading": {
+    "en": {
+      "contribution": "The conjecture identifies the two possible residues at the halved index and specifies the odd half-entry indices in the nonzero case.",
+      "credit": "Morgan Fiebig, aBa Mbirika and Jürgen Spilker state the conjecture in arXiv:2408.14632v2. The preceding paragraph credits Diego Garcia-Fernandezsesma, Oliver Lippard and aBa Mbirika for developing the observations, and Lippard for the half-entry formula. The pinned TrureTuring declaration conjecture_five_two proves the full statement.",
+      "motivation": "The even-parameter case asks what survives of descent from the two doubling congruences when both p and m are even.",
+      "statement": "Let $n\\in\\mathbb Z$ and assume\n$$\nU_{2n}\\equiv 0\\pmod m,\\qquad U_{2n+1}\\equiv q^n\\pmod m.\n$$\nMust exactly one of the following hold?\n\n1. $U_n\\equiv 0\\pmod m$.\n2. $U_n\\equiv m/2\\pmod m$ and $n=c\\,e_U(m)/2$ for some odd integer $c$. In this branch $e_U(m)$ is even.",
+      "title": "Fiebig–Mbirika–Spilker Conjecture 5.2 on Lucas Descent for Even Moduli"
+    },
+    "zh": {
+      "contribution": "猜想给出减半指标处两种互斥的剩余类，并在半模数分支中确定下标为半入口点的奇数倍。",
+      "credit": "Morgan Fiebig、aBa Mbirika 和 Jürgen Spilker 在 arXiv:2408.14632v2 陈述猜想。前一段记载 Diego Garcia-Fernandezsesma、Oliver Lippard 与 aBa Mbirika 共同发展了这些观察，并把半入口点公式归于 Lippard。固定版本的 TrureTuring 声明 conjecture_five_two 给出完整形式化证明。",
+      "motivation": "论文在两个倍指标同余式成立时，研究参数和模数均为偶数的情形下，指标减半还保留哪些信息。",
+      "statement": "设 $n\\in\\mathbb Z$，并假定\n$$\nU_{2n}\\equiv 0\\pmod m,\\qquad U_{2n+1}\\equiv q^n\\pmod m.\n$$\n下列两项是否恰有一项成立？\n\n1. $U_n\\equiv 0\\pmod m$。\n2. $U_n\\equiv m/2\\pmod m$，且存在奇整数 $c$ 使 $n=c\\,e_U(m)/2$。在此分支中，$e_U(m)$ 为偶数。",
+      "title": "Fiebig–Mbirika–Spilker 猜想 5.2：偶模数下 Lucas 序列的倍指标下降"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-105730-5C82-FiebigMbirikaSpilkerLucasEvenDescent",
+  "review_scope": {
+    "boundary_cases": "The target includes n=0, negative n and m=2. The half quantities are exact under the evenness conditions.",
+    "correspondence": {
+      "conclusion": "The target takes e to be the least positive zero index and asserts the exclusive alternative with the specified residues and odd half-entry formula.",
+      "correspondence": "The companion unit powers realize the all-integer recurrence. With c odd, the printed integer identity implies even e, so the integer half in Lean is exact.",
+      "definitions": "Definition 2.1 and Convention 2.2 give the recurrence and parameter range. Definition 2.9 gives the entry point. Remark 2.16 interprets negative indices using Convention 2.10.",
+      "hypotheses": "The target retains the standing parameter conventions, even positive m, even p, and both doubling congruences at an arbitrary integer n.",
+      "reviewer": "site-review-MatcP6Ka1W2UW2u_BwRWAolxYXJjTc7T_Rt2mRag6qM",
+      "scope": "The numbered conjecture is the frozen proposition. The ensuing question has the divisibility criterion e divides n for (i) and e does not divide n for (ii), under the doubling hypotheses. Questions 5.3 and 5.4 concern period equality, and Question 5.5 concerns vertical slices.",
+      "source_statement": "ArXiv:2408.14632v2, §5, printed and PDF p. 32, Conjecture 5.2, alternatives (i) and (ii). The same dichotomy is unnumbered in v1."
+    },
+    "dependencies": "The frozen target imports Mathlib alone. The independently compiled proof uses conjecture_five_two and entry_point_spec from D5.S1.Recurrence.LucasEvenDescent at commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+    "domains": "Parameters p and q and the index n are integers. Positive modulus and positive entry point use natural numbers, with congruences in ZMod m and q lifted to a unit.",
+    "nonvacuity": "At p=2, q=3, m=4 the entry point is 4. The hypotheses hold at n=4 for (i) and n=−2 for (ii) with c=−1.",
+    "preparer": "site-publication-505b5c2abdf360165b0e047648d99b26db74b2ed",
+    "reviewer": "site-review-MatcP6Ka1W2UW2u_BwRWAolxYXJjTc7T_Rt2mRag6qM",
+    "source_sha256": "22cfd2b04fcaf297591777dcd77648cef124655ae543ca59a8fe448b6489d939",
+    "target_digest": "d435a19cf9a759c4f5123ea0e0dadda029b1b7dd76e57a84a049ef7691b05de0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Morgan Fiebig",
+      "aBa Mbirika",
+      "Jürgen Spilker"
+    ],
+    "locator": "arXiv:2408.14632v2, §5, p. 32, Conjecture 5.2, alternatives (i) and (ii).",
+    "path": "README.md",
+    "prior_credit": "Fiebig, Mbirika, and Spilker state the conjecture in the paper. The discussion immediately before it credits Diego Garcia-Fernandezsesma, Oliver Lippard, and aBa Mbirika for developing the observations behind it and Lippard for the odd half-entry formula. The cited TrureTuring declaration proves the full dichotomy under the paper’s coprime-modulus convention at every integer index.",
+    "revision": "505b5c2abdf360165b0e047648d99b26db74b2ed",
+    "sha256": "22cfd2b04fcaf297591777dcd77648cef124655ae543ca59a8fe448b6489d939"
+  },
+  "source_digest": "22cfd2b04fcaf297591777dcd77648cef124655ae543ca59a8fe448b6489d939",
+  "sources": {
+    "README.md": {
+      "sha256": "22cfd2b04fcaf297591777dcd77648cef124655ae543ca59a8fe448b6489d939"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.ZMod.Units\nimport Mathlib.LinearAlgebra.Matrix.Notation\nimport Mathlib.Tactic.FinCases\n\n/-- The Lucas companion matrix and its inverse for a unit coefficient. -/\ndef lucasDescentCompanion {m : ℕ} (p : ZMod m) (q : (ZMod m)ˣ) :\n    (Matrix (Fin 2) (Fin 2) (ZMod m))ˣ :=\n  ⟨!![p, -(q : ZMod m); 1, 0], !![0, 1; -(↑q⁻¹ : ZMod m), ↑q⁻¹ * p], by\n    ext i j\n    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two], by\n    ext i j\n    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]⟩\n\n/-- The Lucas sequence modulo m, continued backwards by the inverse companion matrix. -/\ndef lucasDescentU {m : ℕ} (p : ZMod m) (q : (ZMod m)ˣ) (n : ℤ) : ZMod m :=\n  (↑(lucasDescentCompanion p q ^ n) : Matrix (Fin 2) (Fin 2) (ZMod m)) 1 0\n\n/-- Conjecture 5.2 under the paper's conventions. For even nonzero p and coprime\n    nonzero parameters, the degenerate pairs are (2, 1) and (-2, 1). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (p q : ℤ) (m : ℕ), 0 < m → Even p → Even m →\n    ∀ hqm : Int.gcd q (m : ℤ) = 1,\n    p ≠ 0 → q ≠ 0 → Int.gcd p q = 1 → ¬ (q = 1 ∧ (p = 2 ∨ p = -2)) →\n    ∀ n : ℤ,\n      let Q := ZMod.unitOfIsCoprime q (Int.isCoprime_iff_gcd_eq_one.mpr hqm)\n      let U := lucasDescentU (p : ZMod m) Q\n      U (2 * n) = 0 → U (2 * n + 1) = (↑(Q ^ n) : ZMod m) →\n      ∃ e : ℕ, IsLeast {r : ℕ | 0 < r ∧ U r = 0} e ∧\n        Xor (U n = 0)\n          (U n = ((m / 2 : ℕ) : ZMod m) ∧ Even e ∧\n            ∃ c : ℤ, Odd c ∧ n = c * ((e : ℤ) / 2))\n",
+    "state": "preparing",
+    "target_digest": "d435a19cf9a759c4f5123ea0e0dadda029b1b7dd76e57a84a049ef7691b05de0"
+  },
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "这个二选一结论确定了指标减半后可能出现的剩余类，并把半模数对应的分支与序列的最小正零点指标联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "The target includes n=0, negative n and m=2. The half quantities are exact under the evenness conditions.",
+        "correspondence": {
+          "conclusion": "The target takes e to be the least positive zero index and asserts the exclusive alternative with the specified residues and odd half-entry formula.",
+          "correspondence": "The companion unit powers realize the all-integer recurrence. With c odd, the printed integer identity implies even e, so the integer half in Lean is exact.",
+          "definitions": "Definition 2.1 and Convention 2.2 give the recurrence and parameter range. Definition 2.9 gives the entry point. Remark 2.16 interprets negative indices using Convention 2.10.",
+          "hypotheses": "The target retains the standing parameter conventions, even positive m, even p, and both doubling congruences at an arbitrary integer n.",
+          "reviewer": "site-review-MatcP6Ka1W2UW2u_BwRWAolxYXJjTc7T_Rt2mRag6qM",
+          "scope": "The numbered conjecture is the frozen proposition. The ensuing question has the divisibility criterion e divides n for (i) and e does not divide n for (ii), under the doubling hypotheses. Questions 5.3 and 5.4 concern period equality, and Question 5.5 concerns vertical slices.",
+          "source_statement": "ArXiv:2408.14632v2, §5, printed and PDF p. 32, Conjecture 5.2, alternatives (i) and (ii). The same dichotomy is unnumbered in v1."
+        },
+        "dependencies": "The frozen target imports Mathlib alone. The independently compiled proof uses conjecture_five_two and entry_point_spec from D5.S1.Recurrence.LucasEvenDescent at commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+        "domains": "Parameters p and q and the index n are integers. Positive modulus and positive entry point use natural numbers, with congruences in ZMod m and q lifted to a unit.",
+        "evidence": {
+          "audit_sha256": "63631052c6f8ac37c3917a0558cc4bcd5bd6ad7af7300636708b697e08c212fe",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f8c202dfaf0ec664622d912f2e54e6b313d9b39c6ffc7c1998f301663b408490"
+        },
+        "nonvacuity": "At p=2, q=3, m=4 the entry point is 4. The hypotheses hold at n=4 for (i) and n=−2 for (ii) with c=−1.",
+        "preparer": "site-publication-505b5c2abdf360165b0e047648d99b26db74b2ed",
+        "reviewer": "site-review-MatcP6Ka1W2UW2u_BwRWAolxYXJjTc7T_Rt2mRag6qM",
+        "source_sha256": "22cfd2b04fcaf297591777dcd77648cef124655ae543ca59a8fe448b6489d939",
+        "target_digest": "d435a19cf9a759c4f5123ea0e0dadda029b1b7dd76e57a84a049ef7691b05de0"
+      },
       "source": {
         "authors": [
           "Morgan Fiebig",
@@ -36,7 +60,7 @@
         "revision": "505b5c2abdf360165b0e047648d99b26db74b2ed",
         "sha256": "22cfd2b04fcaf297591777dcd77648cef124655ae543ca59a8fe448b6489d939"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d435a19cf9a759c4f5123ea0e0dadda029b1b7dd76e57a84a049ef7691b05de0"
     }
   }
