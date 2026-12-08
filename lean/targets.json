@@ -9,5 +9,35 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-105730-5C82-FiebigMbirikaSpilkerLucasEvenDescent",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n\\in\\mathbb Z$ and assume\n$$\nU_{2n}\\equiv 0\\pmod m,\\qquad U_{2n+1}\\equiv q^n\\pmod m.\n$$\nMust exactly one of the following hold?\n\n1. $U_n\\equiv 0\\pmod m$.\n2. $U_n\\equiv m/2\\pmod m$ and $n=c\\,e_U(m)/2$ for some odd integer $c$. In this branch $e_U(m)$ is even.",
+          "title": "Fiebig–Mbirika–Spilker Conjecture 5.2 on Lucas Descent for Even Moduli",
+          "value": "The dichotomy determines the possible residues at the halved index and relates the half-modulus branch to the least positive zero index of the sequence."
+        },
+        "zh": {
+          "statement": "设 $n\\in\\mathbb Z$，并假定\n$$\nU_{2n}\\equiv 0\\pmod m,\\qquad U_{2n+1}\\equiv q^n\\pmod m.\n$$\n下列两项是否恰有一项成立？\n\n1. $U_n\\equiv 0\\pmod m$。\n2. $U_n\\equiv m/2\\pmod m$，且存在奇整数 $c$ 使 $n=c\\,e_U(m)/2$。在此分支中，$e_U(m)$ 为偶数。",
+          "title": "Fiebig–Mbirika–Spilker 猜想 5.2：偶模数下 Lucas 序列的倍指标下降",
+          "value": "这个二选一结论确定了指标减半后可能出现的剩余类，并把半模数对应的分支与序列的最小正零点指标联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Morgan Fiebig",
+          "aBa Mbirika",
+          "Jürgen Spilker"
+        ],
+        "locator": "arXiv:2408.14632v2, §5, p. 32, Conjecture 5.2, alternatives (i) and (ii).",
+        "path": "README.md",
+        "prior_credit": "Fiebig, Mbirika, and Spilker state the conjecture in the paper. The discussion immediately before it credits Diego Garcia-Fernandezsesma, Oliver Lippard, and aBa Mbirika for developing the observations behind it and Lippard for the odd half-entry formula. The cited TrureTuring declaration proves the full dichotomy under the paper’s coprime-modulus convention at every integer index.",
+        "revision": "505b5c2abdf360165b0e047648d99b26db74b2ed",
+        "sha256": "22cfd2b04fcaf297591777dcd77648cef124655ae543ca59a8fe448b6489d939"
+      },
+      "state": "preparing",
+      "target_digest": "d435a19cf9a759c4f5123ea0e0dadda029b1b7dd76e57a84a049ef7691b05de0"
+    }
+  }
 }
