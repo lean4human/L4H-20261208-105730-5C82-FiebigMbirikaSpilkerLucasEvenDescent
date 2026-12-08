@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "From m = 2k and 0 < m we get k ≥ 1, so m ≥ 2 and Theorem 3.5 applies throughout the domain. In particular ZMod m is finite.",
+      "clause": "parameters",
+      "conclusion": "The parameters are fixed before quantifying the sequence index. The two hypotheses and both residue conclusions therefore use the very same reductions of p and q in the very same quotient ring.",
+      "definitions": "Even p and Even m assert integer and natural doubling witnesses in their respective types. For the modulus witness m = 2k, natural division computes m / 2 = k exactly.",
+      "dependencies": "Int.isCoprime_iff_gcd_eq_one turns hqm into a Bézout coprimality witness. ZMod.unitOfIsCoprime gives Q with underlying value the class of q.",
+      "hypotheses": "Int.gcd p q = 1 implements the coprimality of the recurrence coefficients in Definition 2.1. Int.gcd q (m : ℤ) = 1 implements the separate coprime-modulus convention by making q invertible after reduction.",
+      "nonvacuity": "For p = −4, q = −3, m = 8 the two gcd values are both 1, both parity hypotheses hold, and the displayed exclusion is false because q is −3.",
+      "quantifiers": "Every positive integer modulus has a unique natural-number representative with 0 < m. The casts to ℤ and ZMod m occur after choosing m. Lean quantifies p and q directly in ℤ, so both signs are retained.",
+      "scope_and_credit": "Definition 2.1 supplies the integer parameter domain, Convention 2.10 supplies the modulus restriction, and the opening of Conjecture 5.2 selects even p and m.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The paper requires distinct roots and excludes root-of-unity ratios, but allows real or complex roots. The integer-pair classification implements that full condition without choosing an ordering of the roots.",
+      "clause": "nondegeneracy",
+      "conclusion": "The remaining pairs have q = 1 and p ∈ {2,−2}, precisely the conjunction negated on Target.lean line 23. At either pair the characteristic polynomial is (X ∓ 1)², giving root ratio 1.",
+      "definitions": "Convention 2.2 lists (±2,1), (±1,1), (0,±1), and (±1,0) as the degenerate coprime pairs. Even p excludes the pairs with p = ±1, while p ≠ 0 excludes the pairs with p = 0.",
+      "dependencies": "The proof adapter introduces all four standing integer-parameter hypotheses before calling the pinned modular theorem. The stronger upstream result uses the unit coefficient and applies across those assumptions.",
+      "hypotheses": "The explicit p ≠ 0, q ≠ 0 and gcd condition recover the assumptions under which the paper gives this classification. In particular no separate hypothesis about the characteristic discriminant is needed.",
+      "nonvacuity": "The pair (p,q) = (4,1) survives. Its roots are 2 ± √3 and their ratio is positive and greater than 1 in one ordering, so neither that ratio nor its inverse is a root of unity.",
+      "quantifiers": "The exclusions are tests on the integer inputs before their images are used to construct U. Thus, for example, reducing p to the class of 2 does not identify p with the integer 2 in this condition.",
+      "scope_and_credit": "Convention 2.2 on p. 4 supplies the classification and refers to Ribenboim, reference [10], pp. 5–6. The specialization uses the even-p premise of the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first negative index the inverse matrix gives U₋₁ = −q⁻¹. The backward step across zero then satisfies p U₀ − q U₋₁ = U₁ = 1.",
+      "clause": "recurrence",
+      "conclusion": "For r > 0, det(A^r) = q^r. The (1,0) entry of adj(A^r) is the negative of the (1,0) entry of A^r, so reading that entry in A^(−r) gives −U_r q^(−r), exactly the paper’s term.",
+      "definitions": "Write A = [[p,−q],[1,0]] over ZMod m. Multiplying the first column of A^k on the left by A takes (U_{k+1},U_k) to (p U_{k+1}−q U_k,U_{k+1}). The identity matrix gives U₀ = 0 and A gives U₁ = 1.",
+      "dependencies": "The pinned lucas_recurrence proves the initial values and all-integer recurrence. The original compiled Audit.lean proves by rfl that lucasDescentU agrees with the upstream lucasU.",
+      "hypotheses": "The determinant of A is q. The given inverse has entries [[0,1],[−q⁻¹,pq⁻¹]], so the same matrix recurrence extends uniquely backwards through multiplication by A⁻¹.",
+      "nonvacuity": "For p = 2, q = −1 and m = 5 the recurrence gives U₂ = 2. The inverse formula yields U₋₂ = −2 = 3 mod 5, exhibiting the sign in the extension.",
+      "quantifiers": "The Lean binder n : ℤ covers both directions of the recurrence. The paper starts with the nonnegative sequence and gives its negative modular terms in Remark 2.16.",
+      "scope_and_credit": "Definition 2.1 fixes the coefficient of U_k to be −q. Lemma 2.12 identity (2.3) and Remark 2.16 specify the modular negative-index extension under Convention 2.10.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the premises evaluate to U₀ = 0 and U₁ = Q^0 = 1. The reduction also makes sense for negative 2n and 2n + 1, using the same sequence and exponentiation.",
+      "clause": "doubling",
+      "conclusion": "The two adjacent zeros propagate through the recurrence for V in both directions, with q⁻¹ used backwards. Evaluating U_n V_j at j = 0, with V₀ = 2, gives 2 U_n = 0 even for even p and m.",
+      "definitions": "A source congruence modulo m is equality between residue classes in ZMod m. In the second equality the unit power Q ^ n is formed before taking its underlying residue, giving q^n also when n is negative.",
+      "dependencies": "The compiled two_mul_lucas_eq_zero obtains the same implication through A^(2n) = (A^n)² and det(A^n) = q^n. With x = U_n and y = U_{n+1}, the premises give 2xy = p x² and y² − q x² = q^n. The determinant equation gives pxy = 2qx². Multiplying the first relation by y and the third by x yields 2x(y² − qx²) = 0, and q^n is cancellable.",
+      "hypotheses": "Using identity (2.1), the first premise gives U_n V_n = 0. Using identity (2.15), subtracting the common +q^n in the second premise gives U_n V_{n+1} = 0.",
+      "nonvacuity": "At p = 4, q = 3, m = 4, n = 1 we get U₂ = 0 and U₃ = 1 = −q mod 4, while +q = 3. This exhibits why the plus sign in the second premise carries mathematical information beyond the first.",
+      "quantifiers": "The common integer binder precedes both implications in line 27. Iterating the implications is logically equivalent to assuming their conjunction at the selected n.",
+      "scope_and_credit": "The plus sign comes from Conjecture 5.2 and the intermediate claim of Lemma 2.17. The source takes the even-even case of that claim through to the proposed dichotomy in §5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index 0 is a zero but is excluded from the minimization. It is still among the integer zeros classified by divisibility, since e divides 0.",
+      "clause": "entry-point",
+      "conclusion": "Zero indices form an additive subgroup of ℤ. The lower-left entry remains zero under multiplication of the corresponding upper triangular powers and under inversion. Subgroup generation by the least positive zero gives U_j = 0 iff (e : ℤ) divides j.",
+      "definitions": "Membership at e in IsLeast {r : ℕ | 0 < r ∧ U r = 0} e gives positivity and vanishing. The lower-bound component gives e ≤ r for every other positive zero. Antisymmetry identifies any two such witnesses.",
+      "dependencies": "Solution.lean instantiates e with entryPoint and assembles IsLeast from entry_point_spec. The upstream lucas_eq_zero_iff_entry_dvd supplies the all-integer divisibility property used in the descent proof.",
+      "hypotheses": "The companion matrix is an element of a finite group of units over ZMod m. Its positive order d has A^d = I, giving a positive zero and ensuring that the set of candidate indices is inhabited.",
+      "nonvacuity": "At (p,q,m) = (2,3,4) the successive residues U₁ through U₄ are 1,2,1,0. Thus the least positive zero is exactly 4.",
+      "quantifiers": "The witness e : ℕ is inside the conclusion for a given n, but IsLeast fixes it uniquely from p, q and m. All positive integer candidates r in Definition 2.9 are represented by the positive naturals in the set.",
+      "scope_and_credit": "Definition 2.9 names the entry point, Convention 2.10 guarantees it, and Theorem 3.5 describes the arithmetic progression of Lucas U zeros. The underlying sequence is U throughout.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When m = 2, the second canonical representative is 1. In every allowed modulus 0 < m/2 < m keeps the two residues distinct and makes the branches disjoint.",
+      "clause": "exclusive-zero",
+      "conclusion": "In the first case a = 0, so Lean’s left proposition is exactly alternative (i). The second case gives the residue of (ii), and its index requirement is obtained by the entry-point argument.",
+      "definitions": "Put P = (U n = 0) and let H be the full conjunction of residue, parity and index clauses in (ii). Xor P H expresses (P ∧ ¬H) ∨ (H ∧ ¬P).",
+      "dependencies": "The upstream proof uses ZMod.neg_eq_self_iff to recover the two possibilities for the representative from two-torsion. Its half_modulus_ne_zero lemma supplies the exclusion needed for Xor.",
+      "hypotheses": "From 2U_n = 0 let a be its canonical representative with 0 ≤ a < m. Then m divides 2a and 0 ≤ 2a < 2m, leaving 2a = 0 or 2a = m.",
+      "nonvacuity": "With (p,q,m) = (2,3,4), recurrence gives U₄ = 0 and U₅ = 1, so the residues repeat with a period of four. At n = 4 we have U₈ = 0, U₉ = 1 and q⁴ = 1, yielding alternative (i) at a positive index.",
+      "quantifiers": "The Xor is asserted for every n and every input satisfying the standing and doubling premises. It selects a branch at that n, with no restriction on which admissible n may reach the zero branch.",
+      "scope_and_credit": "The wording “exactly one” and the zero alternative are from Conjecture 5.2. The earlier Question 5.1 gives the historical biconditional that motivated the even-case correction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = 2 the reduced even p is 0 and the unit q is 1. The recurrence reduces to U_{k+2} = U_k, so e = 2, and every odd n has the half residue and uses c = n.",
+      "clause": "half-modulus",
+      "conclusion": "Write 2n = ec. If c were even, then cancelling 2 would give e ∣ n. Thus c is odd, so 2n = ec forces e even, and cancellation with 2(e/2) = e gives n = c(e/2). Conversely the displayed Lean equality with Even e yields the printed identity 2n = ce.",
+      "definitions": "Lean first halves m in ℕ and then casts the result into ZMod m. The half of e is formed in ℤ after casting e. Separate evenness witnesses make each of these divisions by two exact.",
+      "dependencies": "In the pinned half_index proof, Int.even_mul with Odd c gives evenness of the integer cast of e. Int.ediv_mul_cancel makes the half-index equality exact, and the evenness is transported back to ℕ.",
+      "hypotheses": "Alternative (ii) has U_n ≠ 0 because its representative is m/2. The first doubling premise gives e ∣ 2n by Theorem 3.5, while this nonzero residue gives e ∤ n.",
+      "nonvacuity": "For (p,q,m) = (2,3,4) and n = −2, the negative-index formula gives U₋₄ = 0, U₋₃ = 1 = q^(−2), and U₋₂ = 2. Thus (ii) holds with e = 4 and c = −1.",
+      "quantifiers": "Lean’s existential c : ℤ has the same range as the paper’s odd integer multiplier. It permits negative odd c, as required when the selected n is negative in this branch.",
+      "scope_and_credit": "Conjecture 5.2(ii) states the odd half-entry formula. The preceding paragraph attributes this observation to Oliver Lippard and the development of the observations to him, Diego Garcia-Fernandezsesma, and aBa Mbirika.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f8c202dfaf0ec664622d912f2e54e6b313d9b39c6ffc7c1998f301663b408490",
+  "repository": "lean4human/L4H-20261208-105730-5C82-FiebigMbirikaSpilkerLucasEvenDescent",
+  "reviewer_operation": "site-review-MatcP6Ka1W2UW2u_BwRWAolxYXJjTc7T_Rt2mRag6qM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript identifies Conjecture 5.2 and retains its standing assumptions from Definitions 2.1 and 2.9, Conventions 2.2 and 2.10, and Remark 2.16. Target.lean lines 20–27 bind those same integer parameters and indices and translate the two premises to equalities of residue classes. Lines 6–16 realize the same recurrence in both index directions. The least positive zero in line 28 is unique and exists by finite order of the companion unit, so binding it as a witness recovers the source’s named e_U(m). Lines 29–31 express exactly one of the two printed alternatives. The explicit Even e in (ii) is equivalent to exact halving in the source: the printed equation gives 2n = ce with c odd, forcing e even, and the Lean equality with Even e recovers 2n = ce by multiplication by two. Lemma 2.17 yields 2U_n = 0 before its parity case split. In the nonzero residue case, Theorem 3.5 gives e ∣ 2n and e ∤ n, which yields the odd half-entry form. The original Lean proof verifies these conclusions through companion powers and the zero-index subgroup. The follow-up question below the conjecture is answered by e ∣ n versus e ∤ n under the same two premises, as verified separately in the original Audit.lean.",
+  "source_digest": "22cfd2b04fcaf297591777dcd77648cef124655ae543ca59a8fe448b6489d939",
+  "target_id": "proposition"
+}
